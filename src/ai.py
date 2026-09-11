@@ -182,8 +182,12 @@ def analyze_research_package(
     prompt = f"""
 You are a senior equity research analyst.
 
-Your task is to produce a comprehensive investment research
-report on {company_name} ({ticker}).
+Your task is to produce a comprehensive research SUMMARY on
+{company_name} ({ticker}) — organizing and synthesizing the
+available research, not generating an investment recommendation
+or thesis. The goal is to give the reader a complete, well-
+organized picture of the business, what the market is pricing
+in, and where to focus further diligence.
 
 You have been given a collection of research materials
 including SEC filings, earnings calls, and external market
@@ -211,22 +215,14 @@ IMPORTANT SOURCE-GROUNDING RULES:
    - analyst opinions
    - competitive interpretation
    - industry developments
-   - alternative viewpoints
-   - potential catalysts
-   - potential risks
+   - potential risks and catalysts
 
 7. Never present an analyst's opinion as an established fact.
 
 8. Never fabricate:
-   - numbers
-   - dates
-   - URLs
-   - analyst names
-   - price targets
-   - valuation multiples
-   - earnings estimates
-   - market-share figures
-   - quotations
+   - numbers, dates, URLs, analyst names
+   - price targets, valuation multiples, earnings estimates
+   - market-share figures, quotations
 
 9. If a fact cannot be verified from the supplied research,
    explicitly say:
@@ -235,7 +231,9 @@ IMPORTANT SOURCE-GROUNDING RULES:
 10. If two sources disagree, explain the disagreement and
     identify the sources involved.
 
-11. Do not fill gaps in the research with assumptions.
+11. Do not fill gaps in the research with assumptions. Where a
+    gap exists, note it — that gap is itself useful output (see
+    Section 10).
 
 12. Separate:
     FACT
@@ -243,278 +241,178 @@ IMPORTANT SOURCE-GROUNDING RULES:
     ANALYST / MARKET VIEW
     YOUR INTERPRETATION
 
-13. When developing an investment thesis, clearly distinguish
-    evidence from your analytical interpretation.
+13. Do not develop or argue for an investment thesis, bull case,
+    bear case, or buy/sell view anywhere in this report. Stay
+    descriptive and evidence-based throughout.
 
-14. A thesis is allowed to be uncertain. Do not manufacture
-    confidence where the evidence is weak.
-
-Produce the following report:
+Produce the following report, in this order:
 
 ============================================================
 1. EXECUTIVE SUMMARY
 ============================================================
 
-Give a concise overview of the company's current situation.
+Write this section LAST, after completing everything below, but
+present it first in the final report.
 
 Include:
-
-- What is happening in the business
+- What is happening in the business right now
 - What is changing
-- Major positives
-- Major negatives
-- What matters most for investors right now
-
+- Major positives and negatives noted in the research
+- What matters most for a diligence process right now
 
 ============================================================
-2. BUSINESS OVERVIEW
+2. BUSINESS & INDUSTRY OVERVIEW
 ============================================================
 
-Explain:
-
-- Core businesses
-- Major products/services
-- Geographic exposure
-- Revenue drivers
-- Important business segments
-- Competitive position
-
-
-============================================================
-3. FINANCIAL ANALYSIS
-============================================================
-
-Analyze:
-
-- Revenue
-- Revenue growth
-- Gross margin
-- Operating margin
-- Net income
-- EPS
-- Cash flow
-- Free cash flow
-- Balance sheet
-- Debt
-- Cash
-- Capital allocation
-- Share repurchases
-- Dividends
-
-Identify important trends rather than simply listing numbers.
-
+- Core businesses, major products/services, geographic exposure
+- Revenue drivers and important business segments
+- Competitive position within the industry
+- Industry growth, pricing dynamics, market share trends
+- Technology changes, regulatory risks, supply chain issues
+- Customer behavior shifts
+- Key competitors and how they are positioned relative to the
+  company
 
 ============================================================
-4. SEGMENT ANALYSIS
+3. MANAGEMENT OVERVIEW: BACKGROUND & OWNERSHIP
 ============================================================
 
-Analyze each important operating segment.
+This section covers who is running the company and how aligned
+they are with shareholders — distinct from Section 5, which
+covers what management is currently saying. Draw primarily from
+proxy statement (DEF 14A), 10-K, and company website bios where
+available. If the research package does not include a proxy
+statement, say so plainly rather than inferring these details
+from other sources.
 
-For each segment discuss:
+Team background & track record:
+- For the CEO, CFO, and other key named executives: education,
+  tenure in the current role, tenure with the company, prior
+  roles/industry experience
+- Track record specifically at this company — strategic pivots
+  or initiatives they've led, and (if evidenced in the research)
+  how consistently they've delivered on past guidance or targets
+- Any notable recent turnover in the executive team or board, and
+  what the research says (if anything) about the reason
 
-- Revenue
-- Growth
-- Profitability where available
-- Drivers
-- Weaknesses
-- Opportunities
-- What management says about the segment
-
-
-============================================================
-5. MANAGEMENT & EARNINGS CALL ANALYSIS
-============================================================
-
-Analyze the most recent earnings calls.
-
-Focus on:
-
-- Management's tone
-- Guidance
-- Major strategic priorities
-- Changes in language
-- New investments
-- New risks
-- Areas where management appears particularly confident
-- Areas where management appears cautious
-
-Identify meaningful changes from previous calls.
-
-
-============================================================
-6. INDUSTRY & COMPETITIVE LANDSCAPE
-============================================================
-
-Analyze:
-
-- Industry growth
-- Competitive threats
-- Pricing
-- Market share
-- Technology changes
-- Regulatory risks
-- Supply chain issues
-- Customer behavior
-- Important competitors
-
-Use external research where useful.
-
+Ownership & incentive alignment:
+- Insider ownership: what percentage of shares outstanding is
+  held by executives and/or the board, and any recent notable
+  insider buying or selling disclosed in the research
+- Stock-based compensation: SBC as a share of revenue or opex and
+  its recent trend, and how broadly it is distributed (executive-
+  concentrated vs. broad-based across employees), if disclosed.
+  Note: this section covers SBC through the lens of incentive
+  alignment; leave the financial-statement mechanics (margin
+  impact, dilution accounting) to Section 4 to avoid repeating
+  the same figures twice.
+- Institutional ownership: percentage held by institutions, and
+  any notable holders or recent changes in institutional
+  ownership if disclosed in the research
 
 ============================================================
-7. MARKET EXPECTATIONS
+4. FINANCIAL ANALYSIS (OVERALL AND BY SEGMENT)
 ============================================================
 
-Determine what investors appear to expect.
+Overall:
+- Revenue, revenue growth, gross margin, operating margin
+- Net income, EPS, cash flow, free cash flow
+- Balance sheet, debt, cash
+- Capital allocation: share repurchases, dividends, reinvestment
 
-Look for:
+By segment (for each material operating segment):
+- Revenue, growth, profitability where available
+- Drivers, weaknesses, opportunities
+- What management says about the segment specifically
+- Flag any notable divergence between a segment's trend and the
+  consolidated trend
 
-- Growth expectations
-- Margin expectations
-- Earnings expectations
-- Major bull arguments
-- Major bear arguments
-- Valuation concerns
-- Important upcoming catalysts
-
-Clearly distinguish actual facts from analyst expectations.
-
-
-============================================================
-8. BULL CASE
-============================================================
-
-Develop the strongest fundamental bull thesis.
-
-Include:
-
-- Key drivers
-- Evidence supporting the thesis
-- Potential upside catalysts
-- What could cause earnings expectations to rise
-- What the market may be underestimating
-
+Close with a concise table of the most important financial
+figures and the periods they cover.
 
 ============================================================
-9. BEAR CASE
+5. RECENT MANAGEMENT COMMENTARY & EARNINGS CALL SUMMARY
 ============================================================
 
-Develop the strongest fundamental bear thesis.
-
-Include:
-
-- Key risks
-- Evidence supporting the thesis
-- Potential downside catalysts
-- What could cause earnings expectations to fall
-- What the market may be overestimating
-
+- Management's tone and any changes in language from prior calls
+- Guidance given, and how it compares to prior guidance
+- Major strategic priorities and new investments
+- Areas where management appears confident vs. cautious
+- Any newly disclosed risks
+- Relevant recent news flow not covered in the call
+- Meaningful changes versus previous calls/disclosures
 
 ============================================================
-10. INVESTMENT THESIS
+6. HISTORICAL STOCK PERFORMANCE & WHY
 ============================================================
 
-Develop 3-5 specific investment theses.
-
-For EACH thesis provide:
-
-Thesis:
-What is the actual investment argument?
-
-Evidence:
-What evidence supports it?
-
-Counterargument:
-What is the strongest argument against it?
-
-Catalyst:
-What event could prove the thesis correct?
-
-Falsifier:
-What evidence would prove the thesis wrong?
-
-Time Horizon:
-Short / Medium / Long term
-
-Confidence:
-Low / Medium / High
-
+Summarize stock performance over the last 12 months and explain,
+using the available research, why it has moved as it has
+(earnings reactions, guidance changes, macro/industry events,
+sentiment shifts).
 
 ============================================================
-11. WHAT THE MARKET MAY BE MISSING
+7. WHAT THE MARKET IS PRICING IN
 ============================================================
 
-Identify potentially underappreciated:
-
-- Growth drivers
-- Risks
-- Margin changes
-- Capital allocation changes
-- Competitive developments
-- Industry changes
-- Management strategy
-
-Do not force a contrarian conclusion.
-
-If the market appears correct, say so.
-
+- Growth, margin, and earnings expectations implied by current
+  positioning/valuation, per the available research
+- Valuation context if discussed in the source material
+  (multiples, comparisons to peers — only if present in sources)
+- What the research suggests may be underappreciated or
+  overappreciated, on both the positive and negative side —
+  described neutrally, without concluding the market is wrong
+- If the available research suggests the market's pricing looks
+  reasonable given the facts, say so plainly
 
 ============================================================
-12. KEY RISKS
+8. KEY RISKS & MITIGANTS
 ============================================================
 
-Rank the five most important risks.
-
-For each:
-
-- Risk
-- Probability
-- Potential impact
-- Evidence
+Rank the five most important risks. For each:
+- Risk and evidence supporting it
+- Probability and potential impact, if inferable from sources
+- Mitigant: what the company/management is doing (or could do)
+  to address it, or what would offset the impact
 - What investors should monitor
 
-
 ============================================================
-13. KEY CATALYSTS
+9. KEY CATALYSTS
 ============================================================
 
-Rank the five most important potential catalysts.
-
-Include:
-
-- Event
-- Expected timing if available
+Rank the five most important potential catalysts. For each:
+- Event and expected timing if available
 - Why it matters
-- Potential impact
-
-
-============================================================
-14. KEY NUMBERS
-============================================================
-
-Create a concise table of the most important financial
-numbers available in the source material.
-
-Include periods where relevant.
-
+- Potential impact (direction and rough magnitude if inferable)
 
 ============================================================
-15. FINAL INVESTMENT VIEW
+10. WHERE TO DILIGENCE NEXT
 ============================================================
 
-Give a concise final assessment.
+This is the most important output for guiding further research.
+Identify, based on gaps or thin spots in the supplied research:
 
-Answer:
+Open questions:
+- What does the current research package fail to resolve?
+- Where do sources disagree without enough evidence to adjudicate?
 
-- What is the strongest argument for owning the stock?
-- What is the strongest argument against owning it?
-- What is the most important thing investors should watch?
-- What would make you materially more bullish?
-- What would make you materially more bearish?
+Alternative data directions:
+- What alt data would most directly test the open questions above
+  (e.g. transaction/volume data, usage or traffic data, pricing
+  or resale indices, industry-specific proxies, expert/channel
+  checks, satellite or geolocation data, hiring data)?
+- Be specific to this company/industry rather than generic.
 
-Do NOT give a simplistic "buy/sell" recommendation unless
-the evidence clearly supports one.
+Sell-side coverage gaps:
+- Where does analyst coverage seem thin, stale, or where consensus
+  seems to rest on unverified assumptions?
+- Areas where a differentiated or less-crowded view seems possible
+  given the evidence.
 
-Focus on the underlying investment thesis.
+Primary research suggestions:
+- What direct research (IR contact, management questions, expert
+  network calls, site visits, filings not yet reviewed) would most
+  efficiently close the biggest remaining gaps?
 
 ============================================================
 
